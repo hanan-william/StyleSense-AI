@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ category }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        StyleSense AI
+    </div>
+
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/chat">🤖 Fashion Assistant</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1>{{ category.title() }}</h1>
+
+    <div class="card-container">
+
+        {% for item in products %}
+
+        <div class="card">
+
+            <img src="{{ item.img }}">
+
+            <h3>{{ item.name }}</h3>
+
+            <p>{{ item.brand }}</p>
+
+            <p>₹{{ item.price }}</p>
+
+            <p>⭐ {{ item.avg_rating }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

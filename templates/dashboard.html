@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fashion Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        StyleSense AI
+    </div>
+
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/chat">🤖 Fashion Assistant</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1>📊 Fashion Analytics Dashboard</h1>
+
+    <!-- STATS CARDS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h2>{{ total_products }}</h2>
+            <p>Total Products</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>₹{{ avg_price }}</h2>
+            <p>Average Price</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ top_brand }}</h2>
+            <p>Top Brand</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ top_colour }}</h2>
+            <p>Top Colour</p>
+        </div>
+
+    </div>
+
+    <!-- TOP BRANDS -->
+
+    <div class="dashboard-section">
+
+        <h2>🏆 Top Brands</h2>
+
+        <div class="dashboard-list">
+
+            {% for brand,count in brands.items() %}
+
+            <div class="dashboard-item">
+
+                <span>{{ brand }}</span>
+
+                <span>{{ count }}</span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- TOP COLOURS -->
+
+    <div class="dashboard-section">
+
+        <h2>🎨 Top Colours</h2>
+
+        <div class="dashboard-list">
+
+            {% for colour,count in colours.items() %}
+
+            <div class="dashboard-item">
+
+                <span>{{ colour }}</span>
+
+                <span>{{ count }}</span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

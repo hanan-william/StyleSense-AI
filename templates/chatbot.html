@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fashion Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        StyleSense AI
+    </div>
+
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/chat">🤖 Fashion Assistant</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>🤖 Fashion AI Assistant</h1>
+
+        <p>
+            Ask about outfits, colours, occasions,
+            brands, dresses, hoodies, shirts and more.
+        </p>
+
+    </div>
+
+    <div class="chat-container">
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Ask me something..."
+                required>
+
+            <button type="submit">
+                Ask Assistant
+            </button>
+
+        </form>
+
+        {% if response %}
+
+        <div class="chat-response">
+
+            <h3>Assistant Response</h3>
+
+            <pre>{{ response }}</pre>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="suggestions">
+
+        <h2>💡 Try Asking</h2>
+
+        <ul>
+
+            <li>college outfit</li>
+
+            <li>interview outfit</li>
+
+            <li>party outfit</li>
+
+            <li>pink</li>
+
+            <li>dress</li>
+
+            <li>hoodie</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>

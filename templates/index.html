@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>StyleSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        StyleSense AI
+    </div>
+
+    <div>
+        <a href="/">🏠 Home</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/chat">🤖 Fashion Assistant</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <h1>Discover Your Perfect Style</h1>
+
+        <p>
+            AI-powered fashion recommendations,
+            outfit inspirations and trend insights.
+        </p>
+
+    </div>
+
+    <!-- CATEGORIES -->
+
+    <h2>🛍 Shop By Category</h2>
+
+    <div class="categories">
+
+        <div class="category-card">
+            <a href="/category/dress">
+                👗 Dresses
+            </a>
+        </div>
+
+        <div class="category-card">
+            <a href="/category/shirt">
+                👕 Shirts
+            </a>
+        </div>
+
+        <div class="category-card">
+            <a href="/category/jeans">
+                👖 Jeans
+            </a>
+        </div>
+
+        <div class="category-card">
+            <a href="/category/hoodie">
+                🧥 Hoodies
+            </a>
+        </div>
+
+    </div>
+
+    <!-- TRENDING -->
+
+    <h2>🔥 Trending Products</h2>
+
+    <div class="card-container">
+
+        {% for item in featured %}
+
+        <div class="card">
+
+            <img src="{{ item.img }}"
+                 alt="{{ item.name }}">
+
+            <h3>{{ item.name }}</h3>
+
+            <p>
+                ⭐ {{ item.avg_rating }}
+            </p>
+
+            <p>
+                ₹{{ item.price }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <h2>🔍 Get Recommendations</h2>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="product"
+                placeholder="Enter Product Name"
+                required>
+
+            <button type="submit">
+                Recommend
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+
+    {% if recommendations %}
+
+    <div class="results">
+
+        <h2>✨ Recommended Products</h2>
+
+        <div class="card-container">
+
+            {% for item in recommendations %}
+
+            <div class="card">
+
+                <img src="{{ item.image }}"
+                     alt="{{ item.name }}">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>
+                    <strong>Brand:</strong>
+                    {{ item.brand }}
+                </p>
+
+                <p>
+                    <strong>Colour:</strong>
+                    {{ item.colour }}
+                </p>
+
+                <p>
+                    ⭐ {{ item.rating }}
+                </p>
+
+                <p>
+                    ₹{{ item.price }}
+                </p>
+
+                <p>
+                    Match Score:
+                    {{ item.score }}%
+                </p>
+
+                <p>
+                    {{ item.reason }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- COMPLETE THE LOOK -->
+
+    {% if outfit %}
+
+    <div class="outfit-box">
+
+        <h2>✨ Complete The Look</h2>
+
+        <ul>
+
+            {% for item in outfit %}
+
+            <li>
+                ✓ {{ item }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
